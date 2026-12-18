@@ -42,14 +42,14 @@ def main():
             return compose('logs', '--no-color', 'scheduler')
 
         def create():
-            docker('create', '--name', TARGET, '--restart=no', 'docker.io/alpine:3.24',
+            docker('create', '--name', TARGET, '--restart=no', 'docker.io/alpine:3.25',
                    'sh', '-c', 'echo started; sleep 16; echo finished')
 
         def running():
             return docker('inspect', '-f', '{{.State.Running}}', TARGET) == 'true'
 
         try:
-            docker('pull', 'docker.io/alpine:3.24')
+            docker('pull', 'docker.io/alpine:3.25')
             docker('pull', 'docker.io/python:3.15-alpine')
             create()
             compose('up', '-d')
